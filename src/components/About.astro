@@ -1,0 +1,65 @@
+---
+---
+
+<section class="about reveal" id="about">
+  <div class="about-image-wrap">
+    <div class="about-image ph ph-portrait"></div>
+  </div>
+  <div>
+    <p class="section-label">Our Story</p>
+    <h2>A little bend in the <span class="accent">river</span></h2>
+    <p>Named for the curve of the Little Miami that wraps around our land, Little Bend is a small-batch flower farm in historic Camp Dennison, Ohio. We grow with the seasons — not against them. Everything is cut fresh the morning of delivery. No imported stems, no forced blooms, no shortcuts.</p>
+    <p>2026 is our first official season. We're inviting a small group of subscribers to be part of it from the very beginning.</p>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-image {
+    aspect-ratio: 4/5;
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--ink);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .about-image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 6px -6px -6px 6px;
+    background: var(--ink);
+    border-radius: var(--radius-lg);
+    z-index: 0;
+  }
+
+  .about h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .about p {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+  }
+
+  .about p + p { margin-top: 0.75rem; }
+</style>

@@ -1,0 +1,27 @@
+---
+---
+
+<section class="newsletter reveal">
+  <h2>Join the <span class="accent">Field Notes</span></h2>
+  <p>Seasonal updates, farm life, and first access to new offerings.</p>
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit">Sign Up</button>
+  </form>
+</section>
+
+<style>
+  .newsletter { padding: 4.5rem 2rem; text-align: center; }
+  .newsletter h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  .newsletter p { font-size: 0.9rem; color: var(--ink-light); margin-bottom: 1.75rem; }
+
+  .newsletter-form {
+    display: flex; max-width: 420px; margin: 0 auto;
+    border-radius: var(--radius-pill); overflow: hidden;
+    border: 2px solid var(--ink); background: var(--bg-card);
+  }
+  .newsletter-form input { flex: 1; padding: 0.85rem 1.25rem; background: transparent; border: none; color: var(--ink); font-family: var(--font); font-size: 0.88rem; outline: none; }
+  .newsletter-form input::placeholder { color: var(--ink-light); }
+  .newsletter-form button { padding: 0.85rem 1.75rem; background: var(--mustard); color: var(--ink); font-family: var(--font); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.25s; border-radius: var(--radius-pill); margin: 0.3rem; }
+  .newsletter-form button:hover { background: var(--terracotta); color: #fff; }
+</style>

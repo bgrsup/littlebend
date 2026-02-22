@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import flowers from '../data/flowers.json';
+
+// Dynamic image imports — Astro requires import.meta.glob for src/images
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../images/flowers/*.{jpg,jpeg,png,webp}',
+  { eager: true }
+);
+
+function resolveImage(filename: string | null) {
+  if (!filename) return null;
+  const key = `../images/flowers/${filename}`;
+  return imageModules[key]?.default ?? null;
+}
+---
+
+<section class="gallery-section" id="growing">
+  <div class="gallery-header reveal">
+    <p class="section-label">Planting List</p>
+    <h2>What's <span class="accent">Growing</span></h2>
+  </div>
+  <div class="gallery-grid">
+    {flowers.map((flower) => {
+      const img = resolveImage(flower.image);
+      return (
+        <div class="gallery-card reveal">
+          <div class="gallery-card-img">
+            {img ? (
+              <>
+                <Image
+                  src={img}
+                  alt={flower.name}
+                  width={400}
+                  height={400}
+                  class="img-default"
+                />
+                <Image
+                  src={img}
+                  alt={flower.name}
+                  width={400}
+                  height={400}
+                  class="img-hover"
+                  style="filter: brightness(1.15) saturate(0.8);"
+                />
+              </>
+            ) : (
+              <>
+                <div class={`img-default ph ${flower.gradient}`}></div>
+                <div class={`img-hover ph ${flower.gradient}`} style="filter: brightness(1.15) saturate(0.8);"></div>
+              </>
+            )}
+          </div>
+          <div class="gallery-card-info">
+            <h4>{flower.name}</h4>
+            <p>{flower.desc}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .gallery-section { padding: 4rem 2rem 5rem; }
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+  .gallery-header h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1100px; margin: 0 auto; }
+
+  .gallery-card {
+    border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+    background: var(--bg-card); border: 1px solid var(--border-light); transition: all 0.3s;
+  }
+  .gallery-card:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 4px 4px 0 var(--ink); }
+
+  .gallery-card-img {
+    aspect-ratio: 1; position: relative; overflow: hidden;
+  }
+
+  .gallery-card-img .img-default,
+  .gallery-card-img .img-hover {
+    position: absolute; inset: 0; transition: opacity 0.4s ease;
+  }
+
+  .gallery-card-img img.img-default,
+  .gallery-card-img img.img-hover {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .gallery-card-img .img-hover { opacity: 0; }
+  .gallery-card:hover .img-default { opacity: 0; }
+  .gallery-card:hover .img-hover { opacity: 1; }
+
+  .gallery-card-info { padding: 0.9rem 1.1rem; }
+  .gallery-card-info h4 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+  .gallery-card-info p { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.1rem; }
+</style>

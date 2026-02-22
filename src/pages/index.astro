@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import About from '../components/About.astro';
+import Subscriptions from '../components/Subscriptions.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import PhotoCollage from '../components/PhotoCollage.astro';
+import Gallery from '../components/Gallery.astro';
+import InstagramMarquee from '../components/InstagramMarquee.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Little Bend Flowers — Seasonal Bouquet Subscriptions">
+  <Nav />
+  <Hero />
+  <Marquee />
+  <About />
+  <Subscriptions />
+  <HowItWorks />
+  <div class="color-banner"><div></div><div></div><div></div></div>
+  <PhotoCollage />
+  <Gallery />
+  <InstagramMarquee />
+  <Newsletter />
+  <Footer />
+</Layout>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('navToggle')?.addEventListener('click', () => {
+    document.getElementById('navLinks')?.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Newsletter form
+  document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Would connect to MailerLite');
+  });
+</script>

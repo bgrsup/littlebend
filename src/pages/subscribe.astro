@@ -1,0 +1,428 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const stripeLinks = {
+  'pickup-a': import.meta.env.STRIPE_PICKUP_A || '#',
+  'pickup-b': import.meta.env.STRIPE_PICKUP_B || '#',
+  'delivery-a': import.meta.env.STRIPE_DELIVERY_A || '#',
+  'delivery-b': import.meta.env.STRIPE_DELIVERY_B || '#',
+};
+---
+
+<Layout title="Subscribe — Little Bend Flowers" description="Choose your plan and schedule for the 2026 summer bouquet season.">
+  <Nav page="subscribe" />
+
+  <section class="subscribe-page">
+    <div class="subscribe-header">
+      <a href="/" class="back-link">&larr; Back to home</a>
+      <p class="section-label">2026 Season</p>
+      <h1>Choose Your <span class="accent">Plan</span></h1>
+      <p class="subscribe-intro">Pick your delivery method and preferred schedule. Six bouquets, every other week, July through September.</p>
+    </div>
+
+    <!-- Step 1: Delivery Method -->
+    <div class="choose-section reveal">
+      <h2 class="choose-heading"><span class="choose-num">1</span> Delivery Method</h2>
+      <div class="method-grid">
+        <button class="method-card" data-method="pickup" type="button">
+          <span class="method-badge pickup">Farm Pickup</span>
+          <h3>Farm Pickup</h3>
+          <p class="method-price">$240</p>
+          <p class="method-note">Full season &middot; 6 bouquets</p>
+          <p class="method-desc">Swing by the farm on your scheduled day. Fresh from the field to your hands.</p>
+        </button>
+        <button class="method-card" data-method="delivery" type="button">
+          <span class="method-badge delivery">Delivery</span>
+          <h3>Home Delivery</h3>
+          <p class="method-price">$270</p>
+          <p class="method-note">Full season &middot; 6 bouquets</p>
+          <p class="method-desc">Hand-delivered to your doorstep by us. Delivery included.</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Schedule -->
+    <div class="choose-section reveal" id="schedule-section">
+      <h2 class="choose-heading"><span class="choose-num">2</span> Your Schedule</h2>
+      <p class="schedule-note">Both schedules run every other week — pick the one that fits your summer.</p>
+      <div class="schedule-grid">
+        <button class="schedule-card" data-schedule="a" type="button">
+          <h3>Schedule A</h3>
+          <ul class="schedule-dates">
+            <li>Week of July 7</li>
+            <li>Week of July 21</li>
+            <li>Week of August 4</li>
+            <li>Week of August 18</li>
+            <li>Week of September 1</li>
+            <li>Week of September 15</li>
+          </ul>
+        </button>
+        <button class="schedule-card" data-schedule="b" type="button">
+          <h3>Schedule B</h3>
+          <ul class="schedule-dates">
+            <li>Week of July 14</li>
+            <li>Week of July 28</li>
+            <li>Week of August 11</li>
+            <li>Week of August 25</li>
+            <li>Week of September 8</li>
+            <li>Week of September 22</li>
+          </ul>
+        </button>
+      </div>
+    </div>
+
+    <!-- Checkout -->
+    <div class="checkout-section reveal" id="checkout-section">
+      <div class="checkout-summary" id="checkoutSummary">
+        <p class="checkout-label">Your selection</p>
+        <p class="checkout-detail" id="summaryText">Choose a delivery method and schedule above</p>
+      </div>
+      <a href="#" class="checkout-btn disabled" id="checkoutBtn">Continue to Payment</a>
+    </div>
+  </section>
+
+  <Footer page="subscribe" />
+</Layout>
+
+<!-- Stripe links passed to client as a data attribute -->
+<script is:inline define:vars={{ stripeLinks }}>
+  const links = stripeLinks;
+  let method = null;
+  let schedule = null;
+
+  function update() {
+    // Method cards
+    document.querySelectorAll('.method-card').forEach(c => {
+      c.classList.toggle('selected', c.dataset.method === method);
+    });
+    // Schedule cards
+    document.querySelectorAll('.schedule-card').forEach(c => {
+      c.classList.toggle('selected', c.dataset.schedule === schedule);
+    });
+    // Summary
+    const summaryText = document.getElementById('summaryText');
+    const btn = document.getElementById('checkoutBtn');
+    if (method && schedule) {
+      const methodLabel = method === 'pickup' ? 'Farm Pickup — $240' : 'Home Delivery — $270';
+      const schedLabel = schedule === 'a' ? 'Schedule A' : 'Schedule B';
+      summaryText.textContent = methodLabel + ' · ' + schedLabel;
+      const key = method + '-' + schedule;
+      btn.href = links[key] || '#';
+      btn.classList.remove('disabled');
+    } else if (method) {
+      const methodLabel = method === 'pickup' ? 'Farm Pickup — $240' : 'Home Delivery — $270';
+      summaryText.textContent = methodLabel + ' · Choose a schedule';
+      btn.href = '#';
+      btn.classList.add('disabled');
+    } else {
+      summaryText.textContent = 'Choose a delivery method and schedule above';
+      btn.href = '#';
+      btn.classList.add('disabled');
+    }
+  }
+
+  document.querySelectorAll('.method-card').forEach(card => {
+    card.addEventListener('click', () => {
+      method = card.dataset.method;
+      update();
+      document.getElementById('schedule-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.querySelectorAll('.schedule-card').forEach(card => {
+    card.addEventListener('click', () => {
+      schedule = card.dataset.schedule;
+      update();
+      document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.getElementById('checkoutBtn').addEventListener('click', (e) => {
+    if (!method || !schedule) e.preventDefault();
+  });
+
+  // Mobile nav toggle
+  document.getElementById('navToggle')?.addEventListener('click', () => {
+    document.getElementById('navLinks')?.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 50);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+<style>
+  .subscribe-page {
+    padding: 7rem 2rem 4rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .subscribe-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--ink); }
+
+  .subscribe-header h1 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .subscribe-intro {
+    font-size: 1rem;
+    color: var(--ink-mid);
+    max-width: 480px;
+    margin: 1rem auto 0;
+  }
+
+  /* ═══ Choose sections ═══ */
+  .choose-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .choose-heading {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .choose-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--mustard);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ═══ Method cards ═══ */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .method-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .method-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .method-card.selected {
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .method-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+  }
+  .method-badge.pickup { background: var(--sage-light); color: #fff; }
+  .method-badge.delivery { background: var(--dusty-blue); color: #fff; }
+
+  .method-card h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+  }
+
+  .method-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .method-note {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .method-desc {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  /* ═══ Schedule cards ═══ */
+  .schedule-note {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .schedule-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font);
+    color: var(--ink);
+  }
+
+  .schedule-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .schedule-card.selected {
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .schedule-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .schedule-dates {
+    list-style: none;
+  }
+
+  .schedule-dates li {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    padding: 0.3rem 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .schedule-dates li::before {
+    content: '\2192';
+    color: var(--terracotta);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* ═══ Checkout ═══ */
+  .checkout-section {
+    background: var(--bg-warm);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .checkout-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 0.35rem;
+  }
+
+  .checkout-detail {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .checkout-btn {
+    display: inline-block;
+    padding: 0.95rem 2.5rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s;
+  }
+
+  .checkout-btn:hover { background: var(--terracotta); color: #fff; }
+
+  .checkout-btn.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ═══ Responsive ═══ */
+  @media (max-width: 900px) {
+    .method-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .subscribe-header h1 { font-size: 2.5rem; }
+    .method-card { padding: 1.5rem; }
+    .schedule-card { padding: 1.25rem; }
+  }
+</style>

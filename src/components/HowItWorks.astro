@@ -1,0 +1,38 @@
+---
+---
+
+<div class="steps reveal">
+  <div class="steps-header">
+    <h2>How it <span class="accent">works</span></h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <p class="step-num">01</p>
+      <h3>Subscribe</h3>
+      <p>Pick your plan and choose your weeks. Pay once — your spot is locked and you're supporting the farm before the first seed goes in.</p>
+    </div>
+    <div class="step">
+      <p class="step-num">02</p>
+      <h3>We Grow</h3>
+      <p>Through spring and summer we tend our rows on the banks of the Little Miami — planting, weeding, watering, watching.</p>
+    </div>
+    <div class="step">
+      <p class="step-num">03</p>
+      <h3>You Enjoy</h3>
+      <p>Every other week, a fresh bouquet — cut that morning, wrapped with care, bursting with whatever's blooming best.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .steps { padding: 4rem 2rem 5rem; background: var(--bg-warm); border-radius: var(--radius-lg); max-width: 1000px; margin: 0 auto 4rem; }
+  .steps-header { text-align: center; margin-bottom: 2.5rem; }
+  .steps-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 900px; margin: 0 auto; }
+
+  .step { background: var(--bg-card); border-radius: var(--radius-lg); padding: 2rem; border: 1px solid var(--border-light); }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mustard); color: var(--ink); font-size: 0.75rem; font-weight: 800; margin-bottom: 1rem; }
+  .step h3 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.65; }
+</style>

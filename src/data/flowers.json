@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Dahlias",
+    "desc": "Late summer showstoppers",
+    "gradient": "ph-dahlia",
+    "image": null
+  },
+  {
+    "name": "Zinnias",
+    "desc": "Bold, bright, all season",
+    "gradient": "ph-zinnia",
+    "image": null
+  },
+  {
+    "name": "Sunflowers",
+    "desc": "Classic summer energy",
+    "gradient": "ph-sunflower",
+    "image": null
+  },
+  {
+    "name": "Snapdragons",
+    "desc": "Vertical drama",
+    "gradient": "ph-snap",
+    "image": null
+  },
+  {
+    "name": "Cosmos",
+    "desc": "Delicate & dreamy",
+    "gradient": "ph-cosmos",
+    "image": null
+  },
+  {
+    "name": "Celosia",
+    "desc": "Velvet texture",
+    "gradient": "ph-celosia",
+    "image": null
+  },
+  {
+    "name": "Lisianthus",
+    "desc": "Ruffled elegance",
+    "gradient": "ph-lisi",
+    "image": null
+  },
+  {
+    "name": "Mixed Bouquet",
+    "desc": "A little of everything",
+    "gradient": "ph-mixed",
+    "image": null
+  }
+]

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Bend Flowers — Seasonal Bouquet Subscriptions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,400&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F0E8;
+      --bg-warm: #EDE8DE;
+      --bg-card: #FFFFFF;
+      --border: #DDD7CB;
+      --border-light: #E8E3D9;
+      --ink: #1A1A1A;
+      --ink-mid: #4A4A46;
+      --ink-light: #8A857D;
+      --mustard: #C9A84C;
+      --mustard-muted: #D4B96A;
+      --dusty-blue: #7B9BAA;
+      --sage: #6B7D5E;
+      --sage-light: #8B9E7C;
+      --terracotta: #C4694E;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 50px;
+      --font: 'DM Sans', -apple-system, Helvetica Neue, Helvetica, Arial, sans-serif;
+      --font-accent: 'Caveat', cursive;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .accent {
+      font-family: var(--font-accent);
+      color: var(--terracotta);
+    }
+
+    /* ═══ PLACEHOLDER IMAGE SYSTEM ═══ */
+    .ph {
+      position: relative;
+      overflow: hidden;
+      background: #3a3530;
+    }
+
+    .ph::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ph svg.botanical {
+      position: absolute;
+      z-index: 1;
+      opacity: 0.12;
+    }
+
+    /* Gradient variants */
+    .ph-hero {
+      background: linear-gradient(165deg, #5c6b4e 0%, #8b7355 35%, #c9a84c 65%, #d4896e 100%);
+    }
+
+    .ph-portrait {
+      background: linear-gradient(180deg, #7a8b6f 0%, #5c6b4e 40%, #3a4a32 100%);
+    }
+
+    .ph-field {
+      background: linear-gradient(145deg, #4a5d3e 0%, #6b7d5e 30%, #c9a84c 70%, #ede8de 100%);
+    }
+
+    .ph-stem {
+      background: linear-gradient(180deg, #d4896e 0%, #c4694e 40%, #8b5a42 100%);
+    }
+
+    .ph-river {
+      background: linear-gradient(160deg, #5a7585 0%, #7b9baa 40%, #9db5c0 70%, #ede8de 100%);
+    }
+
+    .ph-dahlia {
+      background: linear-gradient(135deg, #8b3a5c 0%, #c4694e 50%, #d4896e 100%);
+    }
+
+    .ph-zinnia {
+      background: linear-gradient(135deg, #c9a84c 0%, #c4694e 50%, #d4695e 100%);
+    }
+
+    .ph-sunflower {
+      background: linear-gradient(135deg, #c9a84c 0%, #d4b96a 40%, #8b7355 100%);
+    }
+
+    .ph-snap {
+      background: linear-gradient(135deg, #c4694e 0%, #d4896e 40%, #e8c4b0 100%);
+    }
+
+    .ph-cosmos {
+      background: linear-gradient(135deg, #d4b0c0 0%, #c4808e 50%, #8b5a6c 100%);
+    }
+
+    .ph-celosia {
+      background: linear-gradient(135deg, #8b2a2a 0%, #c4494e 50%, #d4696e 100%);
+    }
+
+    .ph-lisi {
+      background: linear-gradient(135deg, #e8dce0 0%, #c4a0ae 50%, #8b6a7c 100%);
+    }
+
+    .ph-mixed {
+      background: linear-gradient(135deg, #6b7d5e 0%, #c9a84c 33%, #c4694e 66%, #7b9baa 100%);
+    }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 0.65rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(26, 26, 26, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-accent {
+      font-family: var(--font-accent);
+      font-weight: 600;
+      color: var(--mustard);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      background: var(--mustard) !important;
+      color: var(--ink) !important;
+      padding: 0.5rem 1.25rem !important;
+      border-radius: var(--radius-pill) !important;
+      font-weight: 700 !important;
+      transition: all 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--terracotta) !important; color: #fff !important; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      margin: 5px 0;
+      border-radius: 2px;
+    }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 6rem 2rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Hero botanical decorations */
+    .hero-bg svg.hero-deco {
+      position: absolute;
+      z-index: 1;
+      opacity: 0.08;
+    }
+
+    .hero-bg .deco-1 { top: 10%; left: 3%; width: 200px; transform: rotate(-15deg); }
+    .hero-bg .deco-2 { bottom: 8%; right: 4%; width: 180px; transform: rotate(20deg); }
+    .hero-bg .deco-3 { top: 40%; right: 8%; width: 120px; }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      background: rgba(0,0,0,0.7);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: clamp(3.8rem, 10vw, 8rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.35s forwards;
+    }
+
+    .hero-title .accent {
+      font-family: var(--font-accent);
+      color: var(--mustard);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      max-width: 440px;
+      margin: 1.5rem auto 2.5rem;
+      text-shadow: 0 1px 12px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius-pill);
+      transition: all 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.65s forwards;
+    }
+
+    .hero-btn:hover {
+      background: var(--mustard);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Vignette overlay */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.4) 100%);
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════
+       MARQUEE
+    ══════════════════════════════════════ */
+    .marquee {
+      background: var(--mustard);
+      padding: 0.6rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 25s linear infinite;
+    }
+
+    .marquee span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 0 1.75rem;
+    }
+
+    .marquee .sep { opacity: 0.4; font-size: 0.7rem; }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    .about {
+      padding: 5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image {
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--ink);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .about-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 6px -6px -6px 6px;
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      z-index: 0;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-bottom: 0.75rem;
+    }
+
+    .about h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .about p {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.75;
+    }
+
+    .about p + p { margin-top: 0.75rem; }
+
+    /* ══════════════════════════════════════
+       SUBSCRIPTIONS
+    ══════════════════════════════════════ */
+    .subs { padding: 5rem 2rem; }
+
+    .subs-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .subs-header h2 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .subs-header p {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      max-width: 480px;
+      margin: 1rem auto 0;
+    }
+
+    .subs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+
+    .sub-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .sub-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.25rem;
+    }
+
+    .sub-badge.pickup { background: var(--sage-light); color: #fff; }
+    .sub-badge.delivery { background: var(--dusty-blue); color: #fff; }
+
+    .sub-card h3 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
+    .sub-desc { font-size: 0.85rem; color: var(--ink-light); margin-bottom: 1.5rem; }
+    .sub-price { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .sub-price-note { font-size: 0.75rem; color: var(--ink-light); margin-bottom: 1.25rem; }
+    .sub-divider { height: 1px; background: var(--border-light); margin-bottom: 1.25rem; }
+
+    .sub-details { list-style: none; margin-bottom: 1.5rem; flex: 1; }
+    .sub-details li { font-size: 0.85rem; color: var(--ink-mid); padding: 0.35rem 0; display: flex; align-items: baseline; gap: 0.6rem; }
+    .sub-details li::before { content: '→'; color: var(--terracotta); font-size: 0.7rem; flex-shrink: 0; }
+
+    .sub-avail { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.4rem; }
+    .sub-avail .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); animation: pulse 2s ease infinite; }
+
+    .sub-btn {
+      display: block; width: 100%; padding: 0.95rem; background: var(--ink); color: var(--bg);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      text-align: center; text-decoration: none; border: none; border-radius: var(--radius); cursor: pointer; transition: all 0.25s;
+    }
+    .sub-btn:hover { background: var(--terracotta); color: #fff; }
+
+    .subs-footnote { text-align: center; margin-top: 2rem; font-size: 0.82rem; color: var(--ink-light); max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    /* ══════════════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════════════ */
+    .steps { padding: 4rem 2rem 5rem; background: var(--bg-warm); border-radius: var(--radius-lg); max-width: 1000px; margin: 0 auto 4rem; }
+    .steps-header { text-align: center; margin-bottom: 2.5rem; }
+    .steps-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 900px; margin: 0 auto; }
+
+    .step { background: var(--bg-card); border-radius: var(--radius-lg); padding: 2rem; border: 1px solid var(--border-light); }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mustard); color: var(--ink); font-size: 0.75rem; font-weight: 800; margin-bottom: 1rem; }
+    .step h3 { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.65; }
+
+    /* ══════════════════════════════════════
+       COLOR STRIP
+    ══════════════════════════════════════ */
+    .color-banner { display: grid; grid-template-columns: 1fr 1fr 1fr; height: 6px; }
+    .color-banner div:nth-child(1) { background: var(--mustard); }
+    .color-banner div:nth-child(2) { background: var(--terracotta); }
+    .color-banner div:nth-child(3) { background: var(--dusty-blue); }
+
+    /* ══════════════════════════════════════
+       PHOTO COLLAGE
+    ══════════════════════════════════════ */
+    .photo-collage { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .collage-header { text-align: center; margin-bottom: 2.5rem; }
+    .collage-header h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1.25rem;
+      height: 580px;
+    }
+
+    .collage-item { position: relative; border-radius: var(--radius-lg); overflow: visible; }
+
+    .collage-item-inner {
+      position: relative; width: 100%; height: 100%;
+      border: 3px solid var(--ink); border-radius: var(--radius-lg);
+      overflow: hidden; z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .collage-item:hover .collage-item-inner { transform: translate(-2px, -2px); }
+
+    .collage-item::after {
+      content: ''; position: absolute; inset: 6px -6px -6px 6px;
+      background: var(--ink); border-radius: var(--radius-lg); z-index: 0;
+    }
+
+    .collage-item.large { grid-row: 1 / 3; }
+
+    .collage-caption {
+      position: absolute; bottom: 16px; left: 16px; z-index: 3;
+      padding: 0.35rem 0.85rem; border-radius: var(--radius-pill);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .collage-caption.mustard { background: var(--mustard); color: var(--ink); }
+    .collage-caption.blue { background: var(--dusty-blue); color: #fff; }
+    .collage-caption.terra { background: var(--terracotta); color: #fff; }
+
+    /* ══════════════════════════════════════
+       WHAT'S GROWING
+    ══════════════════════════════════════ */
+    .gallery-section { padding: 4rem 2rem 5rem; }
+    .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+    .gallery-header h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1100px; margin: 0 auto; }
+
+    .gallery-card {
+      border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+      background: var(--bg-card); border: 1px solid var(--border-light); transition: all 0.3s;
+    }
+    .gallery-card:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 4px 4px 0 var(--ink); }
+
+    .gallery-card-img {
+      aspect-ratio: 1; position: relative; overflow: hidden;
+    }
+
+    .gallery-card-img .img-default,
+    .gallery-card-img .img-hover {
+      position: absolute; inset: 0; transition: opacity 0.4s ease;
+    }
+
+    .gallery-card-img .img-hover { opacity: 0; }
+    .gallery-card:hover .img-default { opacity: 0; }
+    .gallery-card:hover .img-hover { opacity: 1; }
+
+    .gallery-card-info { padding: 0.9rem 1.1rem; }
+    .gallery-card-info h4 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+    .gallery-card-info p { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.1rem; }
+
+    /* ══════════════════════════════════════
+       INSTAGRAM MARQUEE
+    ══════════════════════════════════════ */
+    .ig-marquee { background: var(--ink); padding: 0.6rem 0; overflow: hidden; white-space: nowrap; }
+    .ig-marquee .marquee-track { animation-duration: 18s; }
+    .ig-marquee span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mustard); padding: 0 1.5rem; }
+    .ig-marquee .sep { color: var(--terracotta); opacity: 0.5; }
+
+    /* ══════════════════════════════════════
+       NEWSLETTER
+    ══════════════════════════════════════ */
+    .newsletter { padding: 4.5rem 2rem; text-align: center; }
+    .newsletter h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .newsletter p { font-size: 0.9rem; color: var(--ink-light); margin-bottom: 1.75rem; }
+
+    .newsletter-form {
+      display: flex; max-width: 420px; margin: 0 auto;
+      border-radius: var(--radius-pill); overflow: hidden;
+      border: 2px solid var(--ink); background: var(--bg-card);
+    }
+    .newsletter-form input { flex: 1; padding: 0.85rem 1.25rem; background: transparent; border: none; color: var(--ink); font-family: var(--font); font-size: 0.88rem; outline: none; }
+    .newsletter-form input::placeholder { color: var(--ink-light); }
+    .newsletter-form button { padding: 0.85rem 1.75rem; background: var(--mustard); color: var(--ink); font-family: var(--font); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.25s; border-radius: var(--radius-pill); margin: 0.3rem; }
+    .newsletter-form button:hover { background: var(--terracotta); color: #fff; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer { background: var(--ink); color: var(--bg); padding: 3.5rem 2rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+    .footer-brand { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; color: #fff; }
+    .footer-brand .logo-accent { font-family: var(--font-accent); font-weight: 600; color: var(--mustard); }
+    .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-top: 0.5rem; max-width: 300px; line-height: 1.6; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mustard); margin-bottom: 0.75rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.82rem; padding: 0.25rem 0; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { max-width: 1000px; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.3); }
+    .footer-social a { color: rgba(255,255,255,0.3); transition: color 0.2s; text-decoration: none; }
+    .footer-social a:hover { color: var(--mustard); }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════ */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(26,26,26,0.97); backdrop-filter: blur(12px); padding: 1.5rem 2rem; gap: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .nav-toggle { display: block; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 2rem; }
+      .about-image-wrap { max-width: 320px; margin: 0 auto; }
+      .subs-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .collage-grid { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+      .collage-item.large { grid-row: auto; }
+      .collage-item-inner { min-height: 250px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .newsletter-form { flex-direction: column; border-radius: var(--radius); }
+      .newsletter-form button { border-radius: var(--radius); }
+      .hero-bg .hero-deco { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 3.2rem; }
+      .sub-card { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <a href="#" class="nav-logo">LITTLE BEND <span class="logo-accent">FLOWERS</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Story</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+      <li><a href="#growing">Gallery</a></li>
+      <li><a href="https://instagram.com/littlebendflowers" target="_blank">Instagram</a></li>
+      <li><a href="#subscribe" class="nav-cta">Get Flowers</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-bg ph ph-hero">
+      <!-- Botanical silhouettes -->
+      <svg class="hero-deco deco-1" viewBox="0 0 120 200" fill="none" stroke="white" stroke-width="0.8">
+        <path d="M60 200 C60 140 20 120 20 80 C20 40 60 20 60 0"/>
+        <path d="M60 160 C80 140 100 100 90 60"/>
+        <path d="M60 140 C40 120 20 90 30 50"/>
+        <ellipse cx="60" cy="40" rx="25" ry="35" stroke-width="0.6"/>
+        <ellipse cx="90" cy="55" rx="18" ry="25" stroke-width="0.6" transform="rotate(30 90 55)"/>
+        <ellipse cx="30" cy="50" rx="18" ry="25" stroke-width="0.6" transform="rotate(-25 30 50)"/>
+      </svg>
+      <svg class="hero-deco deco-2" viewBox="0 0 120 180" fill="none" stroke="white" stroke-width="0.8">
+        <path d="M60 180 C60 120 30 100 40 60 C50 20 60 10 60 0"/>
+        <path d="M60 130 C75 110 90 80 80 40"/>
+        <circle cx="60" cy="30" r="22" stroke-width="0.6"/>
+        <circle cx="80" cy="50" r="16" stroke-width="0.6"/>
+        <circle cx="40" cy="45" r="14" stroke-width="0.6"/>
+      </svg>
+      <svg class="hero-deco deco-3" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="0.6">
+        <circle cx="50" cy="50" r="30"/>
+        <circle cx="50" cy="50" r="20"/>
+        <circle cx="50" cy="50" r="10"/>
+        <path d="M50 20 C55 35 65 40 80 50 C65 55 55 65 50 80 C45 65 35 55 20 50 C35 45 45 35 50 20"/>
+      </svg>
+    </div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Camp Dennison, Ohio · Est. 2025</p>
+      <h1 class="hero-title">Little Bend<br><span class="accent">FLOWERS</span></h1>
+      <p class="hero-subtitle">Seasonal bouquets grown on a bend of the Little Miami River. Hand-cut, never imported, ready for your table.</p>
+      <a href="#subscribe" class="hero-btn">Subscribe for Summer 2026</a>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Seasonal Bouquets</span><span class="sep">✿</span>
+      <span>Small-Batch Grown</span><span class="sep">✿</span>
+      <span>July – September</span><span class="sep">✿</span>
+      <span>Camp Dennison</span><span class="sep">✿</span>
+      <span>Now Accepting Subscribers</span><span class="sep">✿</span>
+      <span>Little Miami River Valley</span><span class="sep">✿</span>
+      <span>Seasonal Bouquets</span><span class="sep">✿</span>
+      <span>Small-Batch Grown</span><span class="sep">✿</span>
+      <span>July – September</span><span class="sep">✿</span>
+      <span>Camp Dennison</span><span class="sep">✿</span>
+      <span>Now Accepting Subscribers</span><span class="sep">✿</span>
+      <span>Little Miami River Valley</span><span class="sep">✿</span>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="about reveal" id="about">
+    <div class="about-image-wrap">
+      <div class="about-image ph ph-portrait"></div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2>A little bend in the <span class="accent">river</span></h2>
+      <p>Named for the curve of the Little Miami that wraps around our land, Little Bend is a small-batch flower farm in historic Camp Dennison, Ohio. We grow with the seasons — not against them. Everything is cut fresh the morning of delivery. No imported stems, no forced blooms, no shortcuts.</p>
+      <p>2026 is our first official season. We're inviting a small group of subscribers to be part of it from the very beginning.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SUBSCRIPTIONS ═══ -->
+  <section class="subs" id="subscribe">
+    <div class="subs-header reveal">
+      <p class="section-label">2026 Season</p>
+      <h2>Summer<br><span class="accent">Bouquets</span></h2>
+      <p>Six hand-cut bouquets every other week, July through September. Pay once, enjoy all season.</p>
+    </div>
+    <div class="subs-grid">
+      <div class="sub-card reveal">
+        <span class="sub-badge pickup">Farm Pickup</span>
+        <h3>Farm Pickup</h3>
+        <p class="sub-desc">Swing by the farm and grab your bouquet fresh from the field.</p>
+        <p class="sub-price">$240</p>
+        <p class="sub-price-note">Full season · 6 bouquets</p>
+        <div class="sub-divider"></div>
+        <ul class="sub-details">
+          <li>Bouquet every other week, July–Sept</li>
+          <li>Pick up at the farm on your scheduled day</li>
+          <li>Choose your preferred weeks at checkout</li>
+          <li>Fresh-cut the morning of</li>
+          <li>Seasonal variety — always a surprise</li>
+        </ul>
+        <p class="sub-avail"><span class="dot"></span> Limited to 15 spots</p>
+        <a href="#" class="sub-btn">Subscribe — Farm Pickup</a>
+      </div>
+      <div class="sub-card reveal">
+        <span class="sub-badge delivery">Delivery</span>
+        <h3>Home Delivery</h3>
+        <p class="sub-desc">Hand-delivered to your doorstep by us, every other week.</p>
+        <p class="sub-price">$270</p>
+        <p class="sub-price-note">Full season · 6 bouquets</p>
+        <div class="sub-divider"></div>
+        <ul class="sub-details">
+          <li>Bouquet every other week, July–Sept</li>
+          <li>Delivered straight to your door</li>
+          <li>Choose your preferred weeks at checkout</li>
+          <li>Fresh-cut the morning of</li>
+          <li>Delivery included ($5/drop baked in)</li>
+        </ul>
+        <p class="sub-avail"><span class="dot"></span> Limited to 15 spots</p>
+        <a href="#" class="sub-btn">Subscribe — Delivery</a>
+      </div>
+    </div>
+    <p class="subs-footnote reveal">Subscriptions are paid in full upfront — your early support helps us plan the season and guarantees your spot. You'll select your preferred delivery weeks during checkout.</p>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <div class="steps reveal">
+    <div class="steps-header">
+      <h2>How it <span class="accent">works</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <p class="step-num">01</p>
+        <h3>Subscribe</h3>
+        <p>Pick your plan and choose your weeks. Pay once — your spot is locked and you're supporting the farm before the first seed goes in.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">02</p>
+        <h3>We Grow</h3>
+        <p>Through spring and summer we tend our rows on the banks of the Little Miami — planting, weeding, watering, watching.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">03</p>
+        <h3>You Enjoy</h3>
+        <p>Every other week, a fresh bouquet — cut that morning, wrapped with care, bursting with whatever's blooming best.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COLOR STRIP ═══ -->
+  <div class="color-banner"><div></div><div></div><div></div></div>
+
+  <!-- ═══ PHOTO COLLAGE ═══ -->
+  <section class="photo-collage reveal" id="gallery">
+    <div class="collage-header">
+      <p class="section-label">From the Farm</p>
+      <h2>Life at <span class="accent">Little Bend</span></h2>
+    </div>
+    <div class="collage-grid">
+      <div class="collage-item large">
+        <div class="collage-item-inner ph ph-field"></div>
+        <div class="collage-caption mustard">In the field</div>
+      </div>
+      <div class="collage-item">
+        <div class="collage-item-inner ph ph-stem"></div>
+        <div class="collage-caption blue">Fresh cut</div>
+      </div>
+      <div class="collage-item">
+        <div class="collage-item-inner ph ph-river"></div>
+        <div class="collage-caption terra">The river bend</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHAT'S GROWING ═══ -->
+  <section class="gallery-section" id="growing">
+    <div class="gallery-header reveal">
+      <p class="section-label">Planting List</p>
+      <h2>What's <span class="accent">Growing</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-dahlia"></div>
+          <div class="img-hover ph ph-dahlia" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Dahlias</h4><p>Late summer showstoppers</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-zinnia"></div>
+          <div class="img-hover ph ph-zinnia" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Zinnias</h4><p>Bold, bright, all season</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-sunflower"></div>
+          <div class="img-hover ph ph-sunflower" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Sunflowers</h4><p>Classic summer energy</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-snap"></div>
+          <div class="img-hover ph ph-snap" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Snapdragons</h4><p>Vertical drama</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-cosmos"></div>
+          <div class="img-hover ph ph-cosmos" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Cosmos</h4><p>Delicate &amp; dreamy</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-celosia"></div>
+          <div class="img-hover ph ph-celosia" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Celosia</h4><p>Velvet texture</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-lisi"></div>
+          <div class="img-hover ph ph-lisi" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Lisianthus</h4><p>Ruffled elegance</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-card-img">
+          <div class="img-default ph ph-mixed"></div>
+          <div class="img-hover ph ph-mixed" style="filter: brightness(1.15) saturate(0.8);"></div>
+        </div>
+        <div class="gallery-card-info"><h4>Mixed Bouquet</h4><p>A little of everything</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INSTAGRAM MARQUEE ═══ -->
+  <div class="ig-marquee">
+    <div class="marquee-track" style="animation-duration: 18s;">
+      <span>Follow along on Instagram</span><span class="sep">✿</span>
+      <span>@littlebendflowers</span><span class="sep">✿</span>
+      <span>Follow along on Instagram</span><span class="sep">✿</span>
+      <span>@littlebendflowers</span><span class="sep">✿</span>
+      <span>Follow along on Instagram</span><span class="sep">✿</span>
+      <span>@littlebendflowers</span><span class="sep">✿</span>
+      <span>Follow along on Instagram</span><span class="sep">✿</span>
+      <span>@littlebendflowers</span><span class="sep">✿</span>
+    </div>
+  </div>
+
+  <!-- ═══ NEWSLETTER ═══ -->
+  <section class="newsletter reveal">
+    <h2>Join the <span class="accent">Field Notes</span></h2>
+    <p>Seasonal updates, farm life, and first access to new offerings.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Would connect to MailerLite');">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Sign Up</button>
+    </form>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">LITTLE BEND <span class="logo-accent">FLOWERS</span></p>
+        <p class="footer-tagline">Seasonal bouquets grown on a bend of the Little Miami River in historic Camp Dennison, Ohio.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#about">Our Story</a>
+        <a href="#subscribe">Subscribe</a>
+        <a href="#growing">What's Growing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://instagram.com/littlebendflowers" target="_blank">Instagram</a>
+        <a href="mailto:hello@littlebend.com">hello@littlebend.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Little Bend Flowers. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="https://instagram.com/littlebendflowers" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 50); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+---
+interface Props {
+  page?: 'home' | 'subscribe';
+}
+const { page = 'home' } = Astro.props;
+const base = page === 'home' ? '' : '/';
+---
+
+<nav>
+  <a href={page === 'home' ? '#' : '/'} class="nav-logo">LITTLE BEND <span class="logo-accent">FLOWERS</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href={`${base}#about`}>Story</a></li>
+    <li><a href="/subscribe">Subscribe</a></li>
+    <li><a href={`${base}#growing`}>Gallery</a></li>
+    <li><a href="https://instagram.com/littlebendflowers" target="_blank">Instagram</a></li>
+    <li><a href="/subscribe" class="nav-cta">Get Flowers</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 0.65rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .nav-logo .logo-accent {
+    font-family: var(--font-accent);
+    font-weight: 600;
+    color: var(--mustard);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta {
+    background: var(--mustard) !important;
+    color: var(--ink) !important;
+    padding: 0.5rem 1.25rem !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 700 !important;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--terracotta) !important; color: #fff !important; }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    margin: 5px 0;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(26,26,26,0.97);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-toggle { display: block; }
+  }
+</style>

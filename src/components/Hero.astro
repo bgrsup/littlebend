@@ -1,0 +1,147 @@
+---
+---
+
+<section class="hero">
+  <div class="hero-bg ph ph-hero">
+    <svg class="hero-deco deco-1" viewBox="0 0 120 200" fill="none" stroke="white" stroke-width="0.8">
+      <path d="M60 200 C60 140 20 120 20 80 C20 40 60 20 60 0"/>
+      <path d="M60 160 C80 140 100 100 90 60"/>
+      <path d="M60 140 C40 120 20 90 30 50"/>
+      <ellipse cx="60" cy="40" rx="25" ry="35" stroke-width="0.6"/>
+      <ellipse cx="90" cy="55" rx="18" ry="25" stroke-width="0.6" transform="rotate(30 90 55)"/>
+      <ellipse cx="30" cy="50" rx="18" ry="25" stroke-width="0.6" transform="rotate(-25 30 50)"/>
+    </svg>
+    <svg class="hero-deco deco-2" viewBox="0 0 120 180" fill="none" stroke="white" stroke-width="0.8">
+      <path d="M60 180 C60 120 30 100 40 60 C50 20 60 10 60 0"/>
+      <path d="M60 130 C75 110 90 80 80 40"/>
+      <circle cx="60" cy="30" r="22" stroke-width="0.6"/>
+      <circle cx="80" cy="50" r="16" stroke-width="0.6"/>
+      <circle cx="40" cy="45" r="14" stroke-width="0.6"/>
+    </svg>
+    <svg class="hero-deco deco-3" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="0.6">
+      <circle cx="50" cy="50" r="30"/>
+      <circle cx="50" cy="50" r="20"/>
+      <circle cx="50" cy="50" r="10"/>
+      <path d="M50 20 C55 35 65 40 80 50 C65 55 55 65 50 80 C45 65 35 55 20 50 C35 45 45 35 50 20"/>
+    </svg>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Camp Dennison, Ohio &middot; Est. 2025</p>
+    <h1 class="hero-title">Little Bend<br><span class="accent">FLOWERS</span></h1>
+    <p class="hero-subtitle">Seasonal bouquets grown on a bend of the Little Miami River. Hand-cut, never imported, ready for your table.</p>
+    <a href="/subscribe" class="hero-btn">Subscribe for Summer 2026</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 6rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg svg.hero-deco {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.08;
+  }
+
+  .hero-bg .deco-1 { top: 10%; left: 3%; width: 200px; transform: rotate(-15deg); }
+  .hero-bg .deco-2 { bottom: 8%; right: 4%; width: 180px; transform: rotate(20deg); }
+  .hero-bg .deco-3 { top: 40%; right: 8%; width: 120px; }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 700px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    background: rgba(0,0,0,0.7);
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-title {
+    font-size: clamp(3.8rem, 10vw, 8rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-title .accent {
+    font-family: var(--font-accent);
+    color: var(--mustard);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    max-width: 440px;
+    margin: 1.5rem auto 2.5rem;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: all 0.25s;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.65s forwards;
+  }
+
+  .hero-btn:hover {
+    background: var(--mustard);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+  }
+</style>
